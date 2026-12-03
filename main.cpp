@@ -3,14 +3,19 @@
 #include <cstdlib>
 #include<ctime>
 #include<Windows.h>
+#include<conio.h>
 #include<fstream>
 using namespace std;
 string LoadWords();
 void MoveEnemy(string Wordss);
+// void EnemyDestroyed()
+void EnemyDestroyed(string Wordss);
 int main() {
     LoadWords(); // this loads words from words.txt file 
     string Wordss=LoadWords();
     MoveEnemy(Wordss);
+    // Working yet
+    // EnemyDestroyed(Wordss);
     return 0;
 }
 string LoadWords() {
@@ -29,12 +34,27 @@ string LoadWords() {
     int num=rand()%counts;
     return words[num];
 }
+
+
 void MoveEnemy(string Wordss)
-{
+{       string keyInput="";
         COORD pos;
 
-        for (int i = 0; i < 14; i++)
+        for (int i = 0; i < 19; i++)
         {
+            if (_kbhit())
+            {
+                char ch=_getch();
+                if (ch==Wordss[keyInput.length()])
+                {
+                    keyInput+=ch;
+
+                }
+            }
+            if (keyInput==Wordss)
+            {
+                break;
+            }
             system("cls");
 
             pos.X = 0;
@@ -43,15 +63,26 @@ void MoveEnemy(string Wordss)
             SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
 
             cout << "\\-||-/\n |" << Wordss << "|\n  \\/\n";
-            
-            Sleep(300);
-        }
-    }
 
+            Sleep(300);
+            }
+            cout<<"Enemy Destroyed";
+           }
+        
+    
+    // Working on it
+    // void EnemyDestroyed(string Wordss){
+
+
+
+
+
+    // }
 
 
 
 
 
    
+
 
