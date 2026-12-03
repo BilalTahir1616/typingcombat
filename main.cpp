@@ -145,7 +145,12 @@ void MoveEnemy(string Wordss,string random,string random3)
                 cout<<"Enemy Destroyed";
             }
         
-           }
+}
+// Now remaining work is that to set that spaceship move 1st wehn in middle than
+// next ship and so on.
+// After that function of_kbhit to  destroy all enemy to type.
+// as well need to work on disappearing of enemy when destroyed
+// Also set variable of score to increase.
         
           
 
