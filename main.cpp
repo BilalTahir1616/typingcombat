@@ -7,18 +7,21 @@
 #include<fstream>
 using namespace std;
 string LoadWords();
-void MoveEnemy(string Wordss);
+void MoveEnemy(string Wordss,string random,string random3);
+string LoadWords_forAnotherSpaceship();
+string LoadWords_forAnother3rdSpaceship();
 
 
-
-void EnemyDestroyed(string Wordss);
 int main() {
     LoadWords(); // this loads words from words.txt file 
-    string Wordss=LoadWords();
-    MoveEnemy(Wordss);
+    string Wordss=LoadWords();//returning VAlue for 1st spaceship
+    string random=LoadWords_forAnotherSpaceship();//returning word for  2ndSpaceship
+    string random3=LoadWords_forAnother3rdSpaceship();//returning word for 3rdSpaceship
+    MoveEnemy(Wordss,random,random3);//All work in this function moving and destroying as well
   
     return 0;
 }
+// =====================Words for 1st spaceShip=================================
 string LoadWords() {
     srand(time(0));
     ifstream file("words.txt");
@@ -35,9 +38,45 @@ string LoadWords() {
     int num=rand()%counts;
     return words[num];
 }
+// ====================Words for Another Spaceship=====================
 
+string LoadWords_forAnotherSpaceship() {
+    srand(time(0));
+    ifstream file("Word1.txt");
+    if (!file)
+    {
+        cout<<"Error opening the file";
+    }
+    string words[150];
+    int counts=0;
+    while (file>>words[counts])
+    {
+        counts++;
+    }
+    int num=rand()%counts;
+    return words[num];
+}
+// ======================Words for 3rd spaceship=============================================
 
-void MoveEnemy(string Wordss)
+string LoadWords_forAnother3rdSpaceship() {
+    srand(time(0));
+    ifstream file("word2.txt");
+    if (!file)
+    {
+        cout<<"Error opening the file";
+    }
+    string words[150];
+    int counts=0;
+    while (file>>words[counts])
+    {
+        counts++;
+    }
+    int num=rand()%counts;
+    return words[num];
+}
+
+// ===========================================================================
+void MoveEnemy(string Wordss,string random,string random3)
 {       string keyInput="";
         int count=0;
         COORD pos;
@@ -58,6 +97,9 @@ void MoveEnemy(string Wordss)
                 break;
                 
             }
+        //=============== Position for 1st Spaceship==========================
+         
+                
             system("cls");
 
             pos.X = 0;
@@ -66,7 +108,31 @@ void MoveEnemy(string Wordss)
             SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
 
             cout << "\\-||-/\n |" << Wordss << "|\n  \\/\n";
-            count++;
+        // ======================Position for Second Spaceship=============================
+             pos.X = 22;
+             pos.Y = i+1;
+             SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
+             cout << "\\-||-/\n |";
+
+        //======================Position for Word=================================
+             pos.X = 22;
+             pos.Y = i+2;
+             SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
+                cout<<random;
+
+        //======================Position for 3rd spaceship============================
+             pos.X = 35;
+             pos.Y = i+3;
+             SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
+                cout << "\\-||-/\n |";
+        // =======================Poaition for Word for 3rd spaceship===================
+            pos.X = 35;
+            pos.Y = i+4;
+             SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
+             cout<<random3;
+        
+        //============================================================================== 
+        count++;
             Sleep(300);
            
             }
@@ -81,8 +147,7 @@ void MoveEnemy(string Wordss)
         
            }
         
-    
-    
+          
 
 
 

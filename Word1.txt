@@ -1,0 +1,12 @@
+laser
+orbit
+asteroid
+nebula
+shield
+thruster
+plasma
+comet
+galaxy
+cockpit
+warp
+starship
