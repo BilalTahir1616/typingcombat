@@ -33,21 +33,25 @@ void MoveEnemy(string Wordss)
 {
         COORD pos;
 
-        for (int i = 0; i < 10; i++)
+        for (int i = 0; i < 14; i++)
         {
             system("cls");
 
-            pos.X = i;
+            pos.X = 0;
             pos.Y = i;
 
             SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
 
-            cout<<Wordss;
-
+            cout << "\\-||-/\n |" << Wordss << "|\n  \\/\n";
+            
             Sleep(300);
         }
     }
 
 
 
+
+
+
+   
 
