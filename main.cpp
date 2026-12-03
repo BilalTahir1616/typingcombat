@@ -8,14 +8,15 @@
 using namespace std;
 string LoadWords();
 void MoveEnemy(string Wordss);
-// void EnemyDestroyed()
+
+
+
 void EnemyDestroyed(string Wordss);
 int main() {
     LoadWords(); // this loads words from words.txt file 
     string Wordss=LoadWords();
     MoveEnemy(Wordss);
-    // Working yet
-    // EnemyDestroyed(Wordss);
+  
     return 0;
 }
 string LoadWords() {
@@ -38,9 +39,10 @@ string LoadWords() {
 
 void MoveEnemy(string Wordss)
 {       string keyInput="";
+        int count=0;
         COORD pos;
 
-        for (int i = 0; i < 19; i++)
+        for (int i = 0; i < 15; i++)
         {
             if (_kbhit())
             {
@@ -54,6 +56,7 @@ void MoveEnemy(string Wordss)
             if (keyInput==Wordss)
             {
                 break;
+                
             }
             system("cls");
 
@@ -63,21 +66,23 @@ void MoveEnemy(string Wordss)
             SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
 
             cout << "\\-||-/\n |" << Wordss << "|\n  \\/\n";
-
+            count++;
             Sleep(300);
+           
             }
-            cout<<"Enemy Destroyed";
+            if(count==15)
+            {
+            cout<<"Game Over";
+            }
+            else
+            {
+                cout<<"Enemy Destroyed";
+            }
+        
            }
         
     
-    // Working on it
-    // void EnemyDestroyed(string Wordss){
-
-
-
-
-
-    // }
+    
 
 
 
