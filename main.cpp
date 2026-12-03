@@ -8,7 +8,7 @@ using namespace std;
 string LoadWords();
 void MoveEnemy(string Wordss);
 int main() {
-    LoadWords();
+    LoadWords(); // this loads words from words.txt file 
     string Wordss=LoadWords();
     MoveEnemy(Wordss);
     return 0;
