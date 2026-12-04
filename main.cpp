@@ -79,9 +79,18 @@ string LoadWords_forAnother3rdSpaceship() {
 void MoveEnemy(string Wordss,string random,string random3)
 {       string keyInput="";
         int count=0;
+        int i=0;
+        int z=0;
+        int y=0;
+        int moveFrom7=7;
+        int moveFrom22=22;
+        bool loadingGame=true;
+        
+
         COORD pos;
 
-        for (int i = 0; i < 15; i++)
+        // for (int i = 0; i < 15; i++)
+        while (loadingGame)
         {
             if (_kbhit())
             {
@@ -101,40 +110,53 @@ void MoveEnemy(string Wordss,string random,string random3)
          
                 
             system("cls");
-
+            if(i<15)
+            {
             pos.X = 0;
             pos.Y = i;
 
             SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
 
             cout << "\\-||-/\n |" << Wordss << "|\n  \\/\n";
+            }
         // ======================Position for Second Spaceship=============================
-             pos.X = 22;
-             pos.Y = i+1;
-             SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
-             cout << "\\-||-/\n |";
-
+           if(i==7+z && moveFrom7<22) //with doing this 2nd spaceship come downward when 1st in middle
+            {
+            
+                pos.X = 22;
+                pos.Y = z+1;   //change i to z
+                SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
+                cout << "\\-||-/\n |";
+                
         //======================Position for Word=================================
-             pos.X = 22;
-             pos.Y = i+2;
-             SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
-                cout<<random;
-
+                pos.X = 22;
+                pos.Y = z+2;   //change i to z
+                SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
+                    cout<<random;
+                    z++;
+                    moveFrom7++;
+                
+            }
         //======================Position for 3rd spaceship============================
-             pos.X = 35;
-             pos.Y = i+3;
+            if(i==22+y && moveFrom22<37)
+            {
+             pos.X = 40;
+             pos.Y = y+3;
              SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
                 cout << "\\-||-/\n |";
         // =======================Poaition for Word for 3rd spaceship===================
-            pos.X = 35;
-            pos.Y = i+4;
-             SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
-             cout<<random3;
-        
+              pos.X = 40;
+              pos.Y = y+4;
+              SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
+              cout<<random3;
+              y++;
+              moveFrom22++;
+              
+            }
         //============================================================================== 
-        count++;
+            count++;
             Sleep(300);
-           
+            i++;
             }
             if(count==15)
             {
@@ -146,8 +168,7 @@ void MoveEnemy(string Wordss,string random,string random3)
             }
         
 }
-// Now remaining work is that to set that spaceship move 1st wehn in middle than
-// next ship and so on.
+//now have to stop loop if 1st spaceship or other touches ground before even destoyed
 // After that function of_kbhit to  destroy all enemy to type.
 // as well need to work on disappearing of enemy when destroyed
 // Also set variable of score to increase.
