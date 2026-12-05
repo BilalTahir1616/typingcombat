@@ -146,7 +146,7 @@ void MoveEnemy(string Wordss,string random,string random3)
                     cout << ". * ." << endl;
                     cout << "* . *" << endl;
                     cout << "' * '" << endl;
-                     sleep(200)
+                     Sleep(200);
                  destroyingEffect=false;
                  
              }
