@@ -4,7 +4,7 @@
 #include<ctime>
 #include<Windows.h>
 #include<conio.h>
-#include<fstream>
+#include<fstream>1
 using namespace std;
 string LoadWords();
 void MoveEnemy(string Wordss,string random,string random3);
@@ -79,6 +79,7 @@ string LoadWords_forAnother3rdSpaceship(){
 // ===========================================================================
 void MoveEnemy(string Wordss,string random,string random3)
 {       string keyInput="";
+    
         int count=0;
         int i=0;
         int z=0;
@@ -100,33 +101,40 @@ void MoveEnemy(string Wordss,string random,string random3)
                     keyInput+=ch;
 
                 }
-            }
-            if (keyInput==Wordss)
-            {
-                break;
                 
             }
+            // this work for 1st only need to change later
+            // if (keyInput==Wordss)
+            // {                       We will remove Later after test it 
+            //     break;
+                
+            // }
         //=============== Position for 1st Spaceship==========================
          
                 
             system("cls");
             if(i<15)
             {
-            pos.X = 0;
-            pos.Y = i;
+           
+              
+                pos.X = 0;  
+                pos.Y = i;
 
-            SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
+                SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
 
-            cout << "\\-||-/\n |" << Wordss << "|\n  \\/\n";
-            // if(pos.Y==14) Working on this temporary blocked this code
-            // {
-            //     loadingGame=false; //To stop the game when 1st space ship crashes
-            // }//workik in progress
-         }
+                cout << "\\-||-/\n |" << Wordss << "|\n  \\/\n";
+                
+                // if(pos.Y==14) 
+                // {
+                //     loadingGame=false; //To stop the game when 1st space ship crashes
+                // }//working in progress
+            
+        
+            }
         // ======================Position for Second Spaceship=============================
            if(i==7+z && moveFrom7<22) //with doing this 2nd spaceship come downward when 1st in middle
             {
-            
+                
                 pos.X = 22;
                 pos.Y = z+1;   //change i to z
                 SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
@@ -139,11 +147,13 @@ void MoveEnemy(string Wordss,string random,string random3)
                     cout<<random;
                     z++;
                     moveFrom7++;
+               
                 
             }
         //======================Position for 3rd spaceship============================
             if(i==22+y && moveFrom22<37)
             {
+                
              pos.X = 40;
              pos.Y = y+3;
              SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
@@ -155,6 +165,7 @@ void MoveEnemy(string Wordss,string random,string random3)
               cout<<random3;
               y++;
               moveFrom22++;
+                
 
             }
         //============================================================================== 
@@ -162,6 +173,7 @@ void MoveEnemy(string Wordss,string random,string random3)
             Sleep(300);
             i++;
             }
+            
             if(count==15)
             {
             cout<<"Game Over";
