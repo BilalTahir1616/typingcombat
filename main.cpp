@@ -127,50 +127,55 @@ void MoveEnemy(string Wordss,string random,string random3)
                 
             system("cls");
             if(i<15)
-            {
-            pos.X = 0;
-            pos.Y = i;
-
-            SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
-
-            cout << "\\-||-/\n |" << Wordss << "|\n  \\/\n";
-            // if(pos.Y==14) Working on this temporary blocked this code
-            // {
-            //     loadingGame=false; //To stop the game when 1st space ship crashes
-            // }//workik in progress
+            { if(!(keyInput==Wordss))
+                {
+                    pos.X = 0;
+                    pos.Y = i;
+        
+                    SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
+        
+                    cout << "\\-||-/\n |" << Wordss << "|\n  \\/\n";
+                    // if(pos.Y==14) Working on this temporary blocked this code
+                    // {
+                    //     loadingGame=false; //To stop the game when 1st space ship crashes
+                    // }//workik in progress
+                }
          }
         // ======================Position for Second Spaceship=============================
            if(i==7+z && moveFrom7<22) //with doing this 2nd spaceship come downward when 1st in middle
             {
-            
-                pos.X = 22;
-                pos.Y = z+1;   //change i to z
-                SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
-                cout << "\\-||-/\n |";
-                
-        //======================Position for Word=================================
-                pos.X = 22;
-                pos.Y = z+2;   //change i to z
-                SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
-                    cout<<random;
-                    z++;
-                    moveFrom7++;
-                
+                 if(!(keyInput1==random))
+                {
+                    pos.X = 22;
+                    pos.Y = z+1;   //change i to z
+                    SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
+                    cout << "\\-||-/\n |";
+                    
+            //======================Position for Word=================================
+                    pos.X = 22;
+                    pos.Y = z+2;   //change i to z
+                    SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
+                        cout<<random;
+                        z++;
+                        moveFrom7++;
+                }
             }
         //======================Position for 3rd spaceship============================
             if(i==22+y && moveFrom22<37)
-            {
-             pos.X = 40;
-             pos.Y = y+3;
-             SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
-                cout << "\\-||-/\n |";
-        // =======================Poaition for Word for 3rd spaceship===================
-              pos.X = 40;
-              pos.Y = y+4;
-              SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
-              cout<<random3;
-              y++;
-              moveFrom22++;
+            {     if(!(keyInput2==random3))
+                {
+                     pos.X = 40;
+                     pos.Y = y+3;
+                     SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
+                        cout << "\\-||-/\n |";
+                // =======================Poaition for Word for 3rd spaceship===================
+                      pos.X = 40;
+                      pos.Y = y+4;
+                      SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
+                      cout<<random3;
+                      y++;
+                      moveFrom22++;
+                }
 
             }
         //============================================================================== 
