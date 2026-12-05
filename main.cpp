@@ -79,8 +79,8 @@ string LoadWords_forAnother3rdSpaceship(){
 // ===========================================================================
 void MoveEnemy(string Wordss,string random,string random3)
 {       string keyInput="";
-        string keyInput1="";//from ayan
-        string keyInput2="";//from ayan
+        string keyInput1="";
+        string keyInput2="";
         int count=0;
         int i=0;
         int z=0;
@@ -91,7 +91,7 @@ void MoveEnemy(string Wordss,string random,string random3)
         
         COORD pos;
 
-        // for (int i = 0; i < 15; i++)
+        
         while (loadingGame)
         {
             if (_kbhit())
