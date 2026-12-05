@@ -88,7 +88,7 @@ void MoveEnemy(string Wordss,string random,string random3)
         int moveFrom7=7;
         int moveFrom22=22;
         bool loadingGame=true; //To stop the Loop when Any of the spaCESHIP Crashes to Ground
-        
+        bool destroyingEffect=true;
         COORD pos;
 
         
@@ -137,7 +137,8 @@ void MoveEnemy(string Wordss,string random,string random3)
                          loadingGame=false; //To stop the game when 1st space ship crashes
                      }
                 }
-             else {
+             else 
+             {
                      system("cls");
                          pos.X = 0;
                          pos.Y = i;
@@ -145,6 +146,7 @@ void MoveEnemy(string Wordss,string random,string random3)
                     cout << ". * ." << endl;
                     cout << "* . *" << endl;
                     cout << "' * '" << endl;
+                 destroyingEffect=false;
                  
              }
          }
