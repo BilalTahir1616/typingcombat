@@ -179,14 +179,14 @@ void MoveEnemy(string Wordss,string random,string random3)
                  else if((destroying))
              {
                      system("cls");
-                         pos.X = 0;
-                         pos.Y = i;
+                         pos.X = 22;
+                         pos.Y = z+2;
                     SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
                     cout << ". * ." << endl;
                     cout << "* . *" << endl;
                     cout << "' * '" << endl;
                      Sleep(200);
-                 destroying=false;
+                     destroying=false;
                  
              }
             }
@@ -215,14 +215,14 @@ void MoveEnemy(string Wordss,string random,string random3)
                else if((destroying1))
              {
                      system("cls");
-                         pos.X = 0;
-                         pos.Y = i;
+                         pos.X = 40;
+                         pos.Y = y+4;
                     SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
                     cout << ". * ." << endl;
                     cout << "* . *" << endl;
                     cout << "' * '" << endl;
-                     Sleep(200);
-                 destroying1=false;
+                    Sleep(200);
+                    destroying1=false;
                  
              }
 
