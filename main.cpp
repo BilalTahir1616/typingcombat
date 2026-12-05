@@ -79,6 +79,8 @@ string LoadWords_forAnother3rdSpaceship(){
 // ===========================================================================
 void MoveEnemy(string Wordss,string random,string random3)
 {       string keyInput="";
+        string keyInput1="";//from ayan
+        string keyInput2="";//from ayan
         int count=0;
         int i=0;
         int z=0;
@@ -100,12 +102,26 @@ void MoveEnemy(string Wordss,string random,string random3)
                     keyInput+=ch;
 
                 }
+                  //Now work   add ayan
+                else if(ch==random[keyInput1.length()])
+                {
+                    keyInput1+=ch;//for ayan
+
+                }
+
+                else if(ch==random3[keyInput2.length()])
+                {
+                    keyInput2+=ch;//for ayan
+
+                }
+
+                // work  add ayan to this
             }
-            if (keyInput==Wordss)
-            {
-                break;
+           //  if (keyInput==Wordss)
+           //  {                         Done by ayan
+           //      break;                This done to stop to stop entire loop if 1 spaceship word match
                 
-            }
+           //  }
         //=============== Position for 1st Spaceship==========================
          
                 
