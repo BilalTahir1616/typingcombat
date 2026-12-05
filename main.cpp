@@ -39,41 +39,42 @@ string LoadWords() {
     return words[num];
 }
 // ====================Words for Another Spaceship=====================
-
-string LoadWords_forAnotherSpaceship() {
-    srand(time(0));
-    ifstream file("Word1.txt");
-    if (!file)
-    {
+string LoadWords_forAnotherSpaceship(){
+     srand(time(0));
+     ifstream file("Word1.txt");
+     if (!file)
+     {
         cout<<"Error opening the file";
-    }
-    string words[150];
-    int counts=0;
-    while (file>>words[counts])
-    {
+     }
+     string words[150];
+     int counts=0;
+     while(file>>words[counts])
+     {
         counts++;
-    }
-    int num=rand()%counts;
-    return words[num];
+    
+     }
+     int num=rand()%counts;
+     return words[num];
 }
+   
 // ======================Words for 3rd spaceship=============================================
-
-string LoadWords_forAnother3rdSpaceship() {
-    srand(time(0));
-    ifstream file("word2.txt");
-    if (!file)
-    {
+string LoadWords_forAnother3rdSpaceship(){
+     srand(time(0));
+     ifstream file("Word2.txt");
+     if (!file)
+     {
         cout<<"Error opening the file";
-    }
-    string words[150];
-    int counts=0;
-    while (file>>words[counts])
-    {
+     }
+     string words[150];
+     int counts=0;
+     while(file>>words[counts])
+     {
         counts++;
+    
+     }
+     int num=rand()%counts;
+     return words[num];
     }
-    int num=rand()%counts;
-    return words[num];
-}
 
 // ===========================================================================
 void MoveEnemy(string Wordss,string random,string random3)
