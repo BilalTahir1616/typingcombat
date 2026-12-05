@@ -102,7 +102,7 @@ void MoveEnemy(string Wordss,string random,string random3)
                     keyInput+=ch;
 
                 }
-                  //Now work   add ayan
+                  
                 else if(ch==random[keyInput1.length()])
                 {
                     keyInput1+=ch;//for ayan
@@ -115,7 +115,7 @@ void MoveEnemy(string Wordss,string random,string random3)
 
                 }
 
-                // work  add ayan to this
+              
             }
          
         //=============== Position for 1st Spaceship==========================
@@ -132,10 +132,10 @@ void MoveEnemy(string Wordss,string random,string random3)
         
                     cout << "\\-||-/\n |" << Wordss << "|\n  \\/\n";
                 
-                    if(pos.Y==14) // Working on this temporary blocked this code
+                    if(pos.Y==14) 
                     {
                          loadingGame=false; //To stop the game when 1st space ship crashes
-                     }//working in progress
+                     }
                 }
          }
         // ======================Position for Second Spaceship=============================
