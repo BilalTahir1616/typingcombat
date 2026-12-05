@@ -137,6 +137,13 @@ void MoveEnemy(string Wordss,string random,string random3)
                          loadingGame=false; //To stop the game when 1st space ship crashes
                      }
                 }
+             else {
+                     system("cls");
+                    cout << ". * ." << endl;
+                    cout << "* . *" << endl;
+                    cout << "' * '" << endl;
+                 
+             }
          }
         // ======================Position for Second Spaceship=============================
            if(i==7+z && moveFrom7<22) //with doing this 2nd spaceship come downward when 1st in middle
