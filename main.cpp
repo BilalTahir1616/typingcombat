@@ -89,6 +89,8 @@ void MoveEnemy(string Wordss,string random,string random3)
         int moveFrom22=22;
         bool loadingGame=true; //To stop the Loop when Any of the spaCESHIP Crashes to Ground
         bool destroyingEffect=true;
+        bool destroying=true;
+        bool destroying1=true;
         COORD pos;
 
         
@@ -174,6 +176,19 @@ void MoveEnemy(string Wordss,string random,string random3)
                      }
                    
                 }
+                 else if((destroying))
+             {
+                     system("cls");
+                         pos.X = 0;
+                         pos.Y = i;
+                    SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
+                    cout << ". * ." << endl;
+                    cout << "* . *" << endl;
+                    cout << "' * '" << endl;
+                     Sleep(200);
+                 destroying=false;
+                 
+             }
             }
         //======================Position for 3rd spaceship============================
             if(i==22+y && moveFrom22<37)
@@ -197,6 +212,19 @@ void MoveEnemy(string Wordss,string random,string random3)
                      }
                        
                 }
+               else if((destroying1))
+             {
+                     system("cls");
+                         pos.X = 0;
+                         pos.Y = i;
+                    SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
+                    cout << ". * ." << endl;
+                    cout << "* . *" << endl;
+                    cout << "' * '" << endl;
+                     Sleep(200);
+                 destroying1=false;
+                 
+             }
 
             }
         //============================================================================== 
