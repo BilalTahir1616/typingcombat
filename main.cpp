@@ -137,7 +137,7 @@ void MoveEnemy(string Wordss,string random,string random3)
                          loadingGame=false; //To stop the game when 1st space ship crashes
                      }
                 }
-             else 
+             else if((destroyingEffect))
              {
                      system("cls");
                          pos.X = 0;
@@ -146,6 +146,7 @@ void MoveEnemy(string Wordss,string random,string random3)
                     cout << ". * ." << endl;
                     cout << "* . *" << endl;
                     cout << "' * '" << endl;
+                     sleep(200)
                  destroyingEffect=false;
                  
              }
