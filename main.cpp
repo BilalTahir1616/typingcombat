@@ -84,9 +84,8 @@ void MoveEnemy(string Wordss,string random,string random3)
         int y=0;
         int moveFrom7=7;
         int moveFrom22=22;
-        bool loadingGame=true;
+        bool loadingGame=true; //To stop the Loop when Any of the spaCESHIP Crashes to Ground
         
-
         COORD pos;
 
         // for (int i = 0; i < 15; i++)
@@ -118,7 +117,11 @@ void MoveEnemy(string Wordss,string random,string random3)
             SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
 
             cout << "\\-||-/\n |" << Wordss << "|\n  \\/\n";
-            }
+            // if(pos.Y==14) Working on this temporary blocked this code
+            // {
+            //     loadingGame=false; //To stop the game when 1st space ship crashes
+            // }
+            // }
         // ======================Position for Second Spaceship=============================
            if(i==7+z && moveFrom7<22) //with doing this 2nd spaceship come downward when 1st in middle
             {
@@ -151,7 +154,7 @@ void MoveEnemy(string Wordss,string random,string random3)
               cout<<random3;
               y++;
               moveFrom22++;
-              
+
             }
         //============================================================================== 
             count++;
