@@ -4,7 +4,7 @@
 #include<ctime>
 #include<Windows.h>
 #include<conio.h>
-#include<fstream>1
+#include<fstream>
 using namespace std;
 string LoadWords();
 void MoveEnemy(string Wordss,string random,string random3);
@@ -79,12 +79,8 @@ string LoadWords_forAnother3rdSpaceship(){
 // ===========================================================================
 void MoveEnemy(string Wordss,string random,string random3)
 {       string keyInput="";
-<<<<<<< HEAD
-    
-=======
         string keyInput1="";//from ayan
         string keyInput2="";//from ayan
->>>>>>> 7bb604536e69aa21f40ee7838b4a1e9f6bcdd3e9
         int count=0;
         int i=0;
         int z=0;
@@ -106,16 +102,6 @@ void MoveEnemy(string Wordss,string random,string random3)
                     keyInput+=ch;
 
                 }
-<<<<<<< HEAD
-                
-            }
-            // this work for 1st only need to change later
-            // if (keyInput==Wordss)
-            // {                       We will remove Later after test it 
-            //     break;
-                
-            // }
-=======
                   //Now work   add ayan
                 else if(ch==random[keyInput1.length()])
                 {
@@ -136,66 +122,11 @@ void MoveEnemy(string Wordss,string random,string random3)
            //      break;                This done to stop to stop entire loop if 1 spaceship word match
                 
            //  }
->>>>>>> 7bb604536e69aa21f40ee7838b4a1e9f6bcdd3e9
         //=============== Position for 1st Spaceship==========================
          
                 
             system("cls");
             if(i<15)
-<<<<<<< HEAD
-            {
-           
-              
-                pos.X = 0;  
-                pos.Y = i;
-
-                SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
-
-                cout << "\\-||-/\n |" << Wordss << "|\n  \\/\n";
-                
-                // if(pos.Y==14) 
-                // {
-                //     loadingGame=false; //To stop the game when 1st space ship crashes
-                // }//working in progress
-            
-        
-            }
-        // ======================Position for Second Spaceship=============================
-           if(i==7+z && moveFrom7<22) //with doing this 2nd spaceship come downward when 1st in middle
-            {
-                
-                pos.X = 22;
-                pos.Y = z+1;   //change i to z
-                SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
-                cout << "\\-||-/\n |";
-                
-        //======================Position for Word=================================
-                pos.X = 22;
-                pos.Y = z+2;   //change i to z
-                SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
-                    cout<<random;
-                    z++;
-                    moveFrom7++;
-               
-                
-            }
-        //======================Position for 3rd spaceship============================
-            if(i==22+y && moveFrom22<37)
-            {
-                
-             pos.X = 40;
-             pos.Y = y+3;
-             SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
-                cout << "\\-||-/\n |";
-        // =======================Poaition for Word for 3rd spaceship===================
-              pos.X = 40;
-              pos.Y = y+4;
-              SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
-              cout<<random3;
-              y++;
-              moveFrom22++;
-                
-=======
             { if(!(keyInput==Wordss))
                 {
                     pos.X = 0;
@@ -204,10 +135,11 @@ void MoveEnemy(string Wordss,string random,string random3)
                     SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
         
                     cout << "\\-||-/\n |" << Wordss << "|\n  \\/\n";
-                    // if(pos.Y==14) Working on this temporary blocked this code
+                
+                    // if(pos.Y==14) // Working on this temporary blocked this code
                     // {
-                    //     loadingGame=false; //To stop the game when 1st space ship crashes
-                    // }//workik in progress
+                    //      loadingGame=false; //To stop the game when 1st space ship crashes
+                    //  }//workik in progress
                 }
          }
         // ======================Position for Second Spaceship=============================
@@ -227,6 +159,8 @@ void MoveEnemy(string Wordss,string random,string random3)
                         cout<<random;
                         z++;
                         moveFrom7++;
+                        
+                   
                 }
             }
         //======================Position for 3rd spaceship============================
@@ -244,8 +178,9 @@ void MoveEnemy(string Wordss,string random,string random3)
                       cout<<random3;
                       y++;
                       moveFrom22++;
+                        cout<<pos.Y;
+                       
                 }
->>>>>>> 7bb604536e69aa21f40ee7838b4a1e9f6bcdd3e9
 
             }
         //============================================================================== 
@@ -253,17 +188,6 @@ void MoveEnemy(string Wordss,string random,string random3)
             Sleep(300);
             i++;
             }
-<<<<<<< HEAD
-            
-            if(count==15)
-            {
-            cout<<"Game Over";
-            }
-            else
-            {
-                cout<<"Enemy Destroyed";
-            }
-=======
             // if(count==15)
             // {
             // cout<<"Game Over";
@@ -272,7 +196,6 @@ void MoveEnemy(string Wordss,string random,string random3)
             // {
             //     cout<<"Enemy Destroyed";
             // }
->>>>>>> 7bb604536e69aa21f40ee7838b4a1e9f6bcdd3e9
         
 }
 //1).now have to stop loop if 1st spaceship or other touches ground before even destoyed 
