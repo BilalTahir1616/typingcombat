@@ -183,21 +183,22 @@ void MoveEnemy(string Wordss,string random,string random3)
             Sleep(300);
             i++;
             }
-            if(count==15)
-            {
-            cout<<"Game Over";
-            }
-            else
-            {
-                cout<<"Enemy Destroyed";
-            }
+            // if(count==15)
+            // {
+            // cout<<"Game Over";
+            // }
+            // else
+            // {
+            //     cout<<"Enemy Destroyed";
+            // }
         
 }
-//now have to stop loop if 1st spaceship or other touches ground before even destoyed
-// After that function of_kbhit to  destroy all enemy to type.
-// as well need to work on disappearing of enemy when destroyed
-// Also set variable of score to increase.
-        
+//1).now have to stop loop if 1st spaceship or other touches ground before even destoyed 
+//1st point is done 
+// done.After that function of_kbhit to  destroy all enemy to type.
+// done.as well need to work on disappearing of enemy when destroyed
+//not Done Yet. Also set variable of score to increase.
+//AYAnnnnnn.        
           
 
 
