@@ -117,11 +117,7 @@ void MoveEnemy(string Wordss,string random,string random3)
 
                 // work  add ayan to this
             }
-           //  if (keyInput==Wordss)
-           //  {                         Done by ayan
-           //      break;                This done to stop to stop entire loop if 1 spaceship word match
-                
-           //  }
+         
         //=============== Position for 1st Spaceship==========================
          
                 
@@ -136,10 +132,10 @@ void MoveEnemy(string Wordss,string random,string random3)
         
                     cout << "\\-||-/\n |" << Wordss << "|\n  \\/\n";
                 
-                    // if(pos.Y==14) // Working on this temporary blocked this code
-                    // {
-                    //      loadingGame=false; //To stop the game when 1st space ship crashes
-                    //  }//workik in progress
+                    if(pos.Y==14) // Working on this temporary blocked this code
+                    {
+                         loadingGame=false; //To stop the game when 1st space ship crashes
+                     }//working in progress
                 }
          }
         // ======================Position for Second Spaceship=============================
@@ -159,7 +155,10 @@ void MoveEnemy(string Wordss,string random,string random3)
                         cout<<random;
                         z++;
                         moveFrom7++;
-                        
+                         if(pos.Y==16) 
+                    {
+                         loadingGame=false; //To stop the game when 2nd space ship crashes
+                     }
                    
                 }
             }
@@ -178,7 +177,11 @@ void MoveEnemy(string Wordss,string random,string random3)
                       cout<<random3;
                       y++;
                       moveFrom22++;
-                        cout<<pos.Y;
+                       
+                            if(pos.Y==16) 
+                    {
+                         loadingGame=false; //To stop the game when 3nrd space ship crashes
+                     }
                        
                 }
 
@@ -203,7 +206,7 @@ void MoveEnemy(string Wordss,string random,string random3)
 // done.After that function of_kbhit to  destroy all enemy to type.
 // done.as well need to work on disappearing of enemy when destroyed
 //not Done Yet. Also set variable of score to increase.
-//AYAnnnnnn.        
+//AYAnnnnnn.=======        
           
 
 
