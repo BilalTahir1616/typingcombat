@@ -139,6 +139,9 @@ void MoveEnemy(string Wordss,string random,string random3)
                 }
              else {
                      system("cls");
+                         pos.X = 0;
+                         pos.Y = i;
+                    SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
                     cout << ". * ." << endl;
                     cout << "* . *" << endl;
                     cout << "' * '" << endl;
