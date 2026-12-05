@@ -107,13 +107,13 @@ void MoveEnemy(string Wordss,string random,string random3)
                   
                 else if(ch==random[keyInput1.length()])
                 {
-                    keyInput1+=ch;//for ayan
+                    keyInput1+=ch;
 
                 }
 
                 else if(ch==random3[keyInput2.length()])
                 {
-                    keyInput2+=ch;//for ayan
+                    keyInput2+=ch;
 
                 }
 
