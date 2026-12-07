@@ -245,7 +245,7 @@ void MoveEnemy(string Wordss,string random,string random3)
                 loadingGame=false;
              }
             }
-            cout<<"Winner";
+            cout<<"===============Winner=================";
 }
 
 
