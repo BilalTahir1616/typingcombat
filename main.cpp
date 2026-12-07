@@ -89,6 +89,7 @@ void MoveEnemy(string Wordss,string random,string random3)
         int y=0;
         int moveFrom7=7;
         int moveFrom22=22;
+        int finishWhen_Destroy=0;
         bool loadingGame=true; //To stop the Loop when Any of the spaCESHIP Crashes to Ground
         bool destroyingEffect=true;
         bool destroying=true;
@@ -140,6 +141,7 @@ void MoveEnemy(string Wordss,string random,string random3)
                     {
                          loadingGame=false; //To stop the game when 1st space ship crashes
                      }
+                     
                 }
              else if((destroyingEffect))
              {
@@ -152,6 +154,7 @@ void MoveEnemy(string Wordss,string random,string random3)
                     cout << "' * '" << endl;
                      Sleep(200);
                  destroyingEffect=false;
+                 finishWhen_Destroy++;
                  
              }
          }
@@ -176,6 +179,7 @@ void MoveEnemy(string Wordss,string random,string random3)
                     {
                          loadingGame=false; //To stop the game when 2nd space ship crashes
                      }
+                     
                    
                 }
                  else if((destroying))
@@ -189,6 +193,7 @@ void MoveEnemy(string Wordss,string random,string random3)
                     cout << "' * '" << endl;
                      Sleep(200);
                      destroying=false;
+                     finishWhen_Destroy++;
                  
              }
             }
@@ -212,6 +217,7 @@ void MoveEnemy(string Wordss,string random,string random3)
                     {
                          loadingGame=false; //To stop the game when 3nrd space ship crashes
                      }
+                      
                        
                 }
                else if((destroying1))
@@ -225,6 +231,7 @@ void MoveEnemy(string Wordss,string random,string random3)
                     cout << "' * '" << endl;
                     Sleep(200);
                     destroying1=false;
+                    finishWhen_Destroy++;
                  
              }
 
@@ -232,17 +239,13 @@ void MoveEnemy(string Wordss,string random,string random3)
         //============================================================================== 
             count++;
             Sleep(300);
-            i++;
+             i++;
+            if(finishWhen_Destroy==3)
+             {
+                loadingGame=false;
+             }
             }
-            // if(count==15)
-            // {
-            // cout<<"Game Over";
-            // }
-            // else
-            // {
-            //     cout<<"Enemy Destroyed";
-            // }
-        
+            cout<<"Winner";
 }
 
 
