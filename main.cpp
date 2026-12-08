@@ -243,9 +243,9 @@ void MoveEnemy(string Wordss,string random,string random3)
             if(finishWhen_Destroy==3)
              {
                 loadingGame=false;
+                cout<<"===============Winner=================";
              }
             }
-            cout<<"===============Winner=================";
 }
 
 
