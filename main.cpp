@@ -42,21 +42,20 @@ string LoadWords() {
 }
 // ====================Words for Another Spaceship=====================
 string LoadWords_forAnotherSpaceship(){
-    //  srand(time(0));
-     ifstream file("Word1.txt");
-     if (!file)
-     {
-        cout<<"Error opening the file";
-     }
-     string words[150];
-     int counts=0;
-     while(file>>words[counts])
-     {
+    srand(time(0));
+    ifstream file("Word1.txt");
+    if(!file)
+    {
+     cout<<"Error opening the file";
+    }
+    string words[150];
+    int counts=0;
+    while(file>>words[counts])
+    {
         counts++;
-    
-     }
-     int num=rand()%counts;
-     return words[num];
+    }
+    int num=rand()%counts;
+    return words[num];
 }
    
 // ======================Words for 3rd spaceship=============================================
@@ -72,7 +71,6 @@ string LoadWords_forAnother3rdSpaceship(){
      while(file>>words[counts])
      {
         counts++;
-    
      }
      int num=rand()%counts;
      return words[num];
