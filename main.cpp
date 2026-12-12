@@ -7,24 +7,31 @@
 #include<fstream>
 using namespace std;
 string LoadWords();
-void MoveEnemy(string Wordss,string random,string random3,int score);
-
+void MoveEnemy(string Wordss,string random,string random3,int score,string word,string word1);
 string LoadWords_forAnotherSpaceship();
 string LoadWords_forAnother3rdSpaceship();
   
 
 int main() {
+    srand(time(0));
+
     LoadWords(); // this loads words from words.txt file 
     string Wordss=LoadWords();//returning VAlue for 1st spaceship
+    LoadWords();
+    string word=LoadWords();
+    LoadWords();
+    string word1=LoadWords();
+
     string random=LoadWords_forAnotherSpaceship();//returning word for  2ndSpaceship
     string random3=LoadWords_forAnother3rdSpaceship();//returning word for 3rdSpaceship
     int score=0;  //for show score 
-    MoveEnemy(Wordss,random,random3,score);//All work in this function moving and destroying as well    
+
+    MoveEnemy(Wordss,random,random3,score,word,word1);//All work in this function moving and destroying as well    
     return 0;
 }
 // =====================Words for 1st spaceShip=================================
 string LoadWords() {
-    srand(time(0));
+    // srand(time(0));
     ifstream file("words.txt");
     if (!file)
     {
@@ -76,7 +83,7 @@ string LoadWords_forAnother3rdSpaceship(){
     }
 
 // ===========================================================================
-void MoveEnemy(string Wordss,string random,string random3,int score)
+void MoveEnemy(string Wordss,string random,string random3,int score,string word,string word1)
 {       string keyInput="";
         string keyInput1="";
         string keyInput2="";
@@ -105,13 +112,13 @@ void MoveEnemy(string Wordss,string random,string random3,int score)
 
                 }
                   
-                else if(ch==random[keyInput1.length()])
+                else if(ch==word[keyInput1.length()])
                 {
                     keyInput1+=ch;
 
                 }
 
-                else if(ch==random3[keyInput2.length()])
+                else if(ch==word1[keyInput2.length()])
                 {
                     keyInput2+=ch;
 
@@ -159,7 +166,7 @@ void MoveEnemy(string Wordss,string random,string random3,int score)
         // ======================Position for Second Spaceship=============================
            if(i==7+z && moveFrom7<22) //with doing this 2nd spaceship come downward when 1st in middle
             {
-                 if(!(keyInput1==random))
+                 if(!(keyInput1==word))
                 {
                     pos.X = 22;
                     pos.Y = z+1;   //change i to z
@@ -170,7 +177,7 @@ void MoveEnemy(string Wordss,string random,string random3,int score)
                     pos.X = 22;
                     pos.Y = z+2;   //change i to z
                     SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
-                        cout<<random;//replace to random to specific
+                        cout<<word;//replace to random to specific
                         z++;
                         moveFrom7++;
                          if(pos.Y==16) 
@@ -204,7 +211,7 @@ void MoveEnemy(string Wordss,string random,string random3,int score)
             }
         //======================Position for 3rd spaceship============================
             if(i==22+y && moveFrom22<37)
-            {     if(!(keyInput2==random3))
+            {     if(!(keyInput2==word1))
                 {
                      pos.X = 40;
                      pos.Y = y+3;
@@ -214,7 +221,7 @@ void MoveEnemy(string Wordss,string random,string random3,int score)
                       pos.X = 40;
                       pos.Y = y+4;
                       SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
-                      cout<<random3;
+                      cout<<word1;
                       y++;
                       moveFrom22++;
                        
