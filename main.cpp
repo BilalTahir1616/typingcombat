@@ -7,7 +7,7 @@
 #include<fstream>
 using namespace std;
 string LoadWords();
-void MoveEnemy(string Wordss,string random,string random3);
+void MoveEnemy(string Wordss,string random,string random3,int score);
 
 string LoadWords_forAnotherSpaceship();
 string LoadWords_forAnother3rdSpaceship();
@@ -18,9 +18,8 @@ int main() {
     string Wordss=LoadWords();//returning VAlue for 1st spaceship
     string random=LoadWords_forAnotherSpaceship();//returning word for  2ndSpaceship
     string random3=LoadWords_forAnother3rdSpaceship();//returning word for 3rdSpaceship
-  
-    MoveEnemy(Wordss,random,random3);//All work in this function moving and destroying as well
-    
+    int score=0;  //for show score 
+    MoveEnemy(Wordss,random,random3,score);//All work in this function moving and destroying as well    
     return 0;
 }
 // =====================Words for 1st spaceShip=================================
@@ -77,7 +76,7 @@ string LoadWords_forAnother3rdSpaceship(){
     }
 
 // ===========================================================================
-void MoveEnemy(string Wordss,string random,string random3)
+void MoveEnemy(string Wordss,string random,string random3,int score)
 {       string keyInput="";
         string keyInput1="";
         string keyInput2="";
@@ -153,6 +152,7 @@ void MoveEnemy(string Wordss,string random,string random3)
                      Sleep(200);
                  destroyingEffect=false;
                  finishWhen_Destroy++;
+                 score++;
                  
              }
          }
@@ -198,6 +198,7 @@ void MoveEnemy(string Wordss,string random,string random3)
                      Sleep(200);
                      destroying=false;
                      finishWhen_Destroy++;
+                     score++;
                  
              }
             }
@@ -242,6 +243,7 @@ void MoveEnemy(string Wordss,string random,string random3)
                     Sleep(200);
                     destroying1=false;
                     finishWhen_Destroy++;
+                    score++;
                  
              }
 
@@ -253,7 +255,8 @@ void MoveEnemy(string Wordss,string random,string random3)
             if(finishWhen_Destroy==3)
              {
                 loadingGame=false;
-                cout<<"                            ===============Winner=================";
+                cout<<"                            ===============Winner================="<<endl;
+                cout<<"                                     Your Score is "<<score;
              }
             }
 }
