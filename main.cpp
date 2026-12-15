@@ -132,7 +132,11 @@ void MoveEnemy(string random,string random1,string random3,string random4,string
                 
                     if(pos.Y==14) 
                     {
-                         loadingGame=false; //To stop the game when 1st space ship crashes
+                         loadingGame=false;
+                         system("cls");
+                         cout<<"  ========================================GAME OVER============================================ "<<endl;
+                         cout<<"                                    BETTER LUCK NEXT TIME"<<endl;
+                         cout<<"                                  You Destroyed  0 Spaceship"<<endl; //To stop the game when 1st space ship crashes
                      }
                      
                 }
@@ -151,6 +155,7 @@ void MoveEnemy(string random,string random1,string random3,string random4,string
                  score++;
                  
              }
+            
          }
         // ======================Position for Second Spaceship=============================
            if(i==7+z && moveFrom7<22) //with doing this 2nd spaceship come downward when 1st in middle
@@ -171,7 +176,11 @@ void MoveEnemy(string random,string random1,string random3,string random4,string
                         moveFrom7++;
                          if(pos.Y==16) 
                     {
-                         loadingGame=false; //To stop the game when 2nd space ship crashes
+                         loadingGame=false;
+                         system("cls");
+                         cout<<"  ========================================GAME OVER============================================ "<<endl;
+                         cout<<"                                    BETTER LUCK NEXT TIME"<<endl; 
+                         cout<<"                                  You Destroyed only 1 Spaceship"<<endl;//To stop the game when 2nd space ship crashes
                      }
                      
                    
@@ -216,7 +225,11 @@ void MoveEnemy(string random,string random1,string random3,string random4,string
                        
                             if(pos.Y==16) 
                     {
-                         loadingGame=false; //To stop the game when 3nrd space ship crashes
+                         loadingGame=false;
+                         system("cls");
+                         cout<<"  ========================================GAME OVER============================================ "<<endl;
+                         cout<<"                                    BETTER LUCK NEXT TIME"<<endl; 
+                         cout<<"                                  You Destroyed only 2 Spaceships"<<endl;//To stop the game when 3nrd space ship crashes
                      }
                       
                        
@@ -264,7 +277,11 @@ void MoveEnemy(string random,string random1,string random3,string random4,string
              moveFrom33++;
             if(pos.Y == 16) 
              {
-            loadingGame = false; 
+            loadingGame = false;
+            system("cls");
+                         cout<<"  ========================================GAME OVER============================================ "<<endl;
+                         cout<<"                                    BETTER LUCK NEXT TIME"<<endl;
+                         cout<<"                                  You Destroyed  3 Spaceships"<<endl; 
              }
              }
             else if(destroying2)
@@ -308,10 +325,14 @@ void MoveEnemy(string random,string random1,string random3,string random4,string
 
                     if(pos.Y == 16)
                     {
-                        loadingGame = false; // To stop the game when 5th spaceship crashes
+                        loadingGame = false;
+                        system("cls");
+                         cout<<"  ========================================GAME OVER============================================ "<<endl;
+                         cout<<"                                    BETTER LUCK NEXT TIME"<<endl;
+                         cout<<"                                  You Destroyed  4 Spaceships"<<endl; // To stop the game when 5th spaceship crashes
                     }
                 }
-                else
+                else if((destroying3))
                 {
                     system("cls");
                     pos.X = 36;
@@ -346,9 +367,13 @@ void MoveEnemy(string random,string random1,string random3,string random4,string
                 v++;
                 if (pos.Y==16) {
                     loadingGame=false;
+                    system("cls");
+                         cout<<"  ========================================GAME OVER============================================ "<<endl;
+                         cout<<"                                    BETTER LUCK NEXT TIME"<<endl;
+                         cout<<"                                  You Destroyed  5 Spaceships"<<endl;
                 }
             }
-            else {
+            else if((destroying4)) {
                 system("cls");
                 pos.X = 22;
                 pos.Y = v + 1;
@@ -376,8 +401,9 @@ void MoveEnemy(string random,string random1,string random3,string random4,string
             if(finishWhen_Destroy==6)
              {
                 loadingGame=false;
-                cout<<"                            ===============Winner================="<<endl;
-                cout<<"                                     Your Score is "<<score;
+                system("cls");
+                cout<<"===================================================Winner=============================================="<<endl;
+                cout<<"                                              Your Score is "<<score;
              }
         
 }
