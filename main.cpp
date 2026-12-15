@@ -7,7 +7,7 @@
 #include<fstream>
 using namespace std;
 string LoadWords();
-void MoveEnemy(string random,string random1,string random3,int score);
+void MoveEnemy(string random,string random1,string random3,string random4,string random5,int score);
 string LoadWords_forAnotherSpaceship();
 string LoadWords_forAnother3rdSpaceship();
   
@@ -21,8 +21,12 @@ int main() {
     string random1=LoadWords();
     LoadWords();
     string random3=LoadWords();
+    LoadWords();
+    string random4=LoadWords();
+    LoadWords();
+    string random5=LoadWords();
     int score=0;  //for show score 
-    MoveEnemy(random,random1,random3,score);//All work in this function moving and destroying as well    
+    MoveEnemy(random,random1,random3,random4,random5,score);//All work in this function moving and destroying as well    
     return 0;
 }
 // =====================Words for 1st spaceShip=================================
@@ -43,21 +47,28 @@ string LoadWords() {
     return words[num];
 }
 // ===========================================================================
-void MoveEnemy(string random,string random1,string random3,int score)
+void MoveEnemy(string random,string random1,string random3,string random4,string random5,int score)
 {       string keyInput="";
         string keyInput1="";
         string keyInput2="";
+        string keyInput3="";
+        string keyInput4="";
         int count=0;
         int i=0;
         int z=0;
         int y=0;
+        int x=0;
+        int w=0;
         int moveFrom7=7;
         int moveFrom22=22;
+        int moveFrom33=33;
         int finishWhen_Destroy=0;
         bool loadingGame=true; //To stop the Loop when Any of the spaCESHIP Crashes to Ground
         bool destroyingEffect=true;
         bool destroying=true;
         bool destroying1=true;
+        bool destroying2=true;
+        bool destroying3=true;
         COORD pos;
 
         
@@ -71,19 +82,26 @@ void MoveEnemy(string random,string random1,string random3,int score)
                     keyInput+=ch;
 
                 }
-                  
-                else if(ch==random1[keyInput1.length()])
+                 else if(ch==random1[keyInput1.length()])
                 {
                     keyInput1+=ch;
 
                 }
-
-                else if(ch==random3[keyInput2.length()])
+               else if(ch==random3[keyInput2.length()])
                 {
                     keyInput2+=ch;
 
                 }
+                 else if(ch==random4[keyInput3.length()])
+                {
+                    keyInput3+=ch;
 
+                }
+                else if(ch==random5[keyInput4.length()])
+                {
+                    keyInput4+=ch;
+
+                }
               
             }
          
@@ -177,7 +195,7 @@ void MoveEnemy(string random,string random1,string random3,int score)
                      pos.Y = y+3;
                      SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
                         cout << "\\-||-/\n |";
-                // =======================Poaition for Word for 3rd spaceship===================
+                // =======================Position for Word for 3rd spaceship===================
                       pos.X = 40;
                       pos.Y = y+4;
                       SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
@@ -215,11 +233,103 @@ void MoveEnemy(string random,string random1,string random3,int score)
              }
 
             }
-        //============================================================================== 
+             // ======================Position for fourth Spaceship=============================
+        
+             if(i == 33 + x && moveFrom33 < 52) 
+            {
+             if(!(keyInput3 == random4))
+             {
+             pos.X = 58; 
+             pos.Y = x + 3;
+             SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
+             cout << "\\-||-/\n |";
+
+             // =======================Position for Word for 4th spaceship===================
+             pos.X = 58;
+             pos.Y = x + 4;
+            SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
+             cout << random4;
+             x++;
+             moveFrom33++;
+            if(pos.Y == 16) 
+             {
+            loadingGame = false; 
+             }
+             }
+            else if(destroying2)
+             {
+             system("cls");
+             pos.X = 58;
+             pos.Y = x + 4;
+             SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
+             cout << ". * ." << endl;
+             pos.X = 58;
+             pos.Y = x + 5;
+             SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
+             cout << "* . *" << endl;
+             pos.X = 58;
+             pos.Y = x + 6;
+             SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
+             cout << "' * '" << endl;
+             Sleep(200);
+             destroying2 = false;
+             finishWhen_Destroy++;
+            score++;
+    }
+}
+         //======================Position for fifth spaceship============================
+            if(!destroying2 && destroying3) // when 4 ship destroyed and 5 ship moving 
+            {
+                if(!(keyInput4 == random5))
+                {
+                    pos.X = 36;
+                    pos.Y = w + 1;
+                    SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
+                    cout << "\\-||-/\n |";
+
+                // =======================Position for Word for 5th spaceship===================
+                    pos.X = 36;
+                    pos.Y = w + 2;
+                    SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
+                    cout << random5;
+
+                    w++;
+
+                    if(pos.Y == 16)
+                    {
+                        loadingGame = false; // To stop the game when 5th spaceship crashes
+                    }
+                }
+                else
+                {
+                    system("cls");
+                    pos.X = 36;
+                    pos.Y = w + 1;
+                    SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
+                    cout << ". * ." << endl;
+
+                    pos.X = 36;
+                    pos.Y = w + 2;
+                    SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
+                    cout << "* . *" << endl;
+
+                    pos.X = 36;
+                    pos.Y = w + 3;
+                    SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
+                    cout << "' * '" << endl;
+
+                    Sleep(200);
+                    destroying3 = false;
+                    finishWhen_Destroy++;
+                    score++;
+                }
+            }
+
+            //============================================================================== 
             count++;
             Sleep(300);
              i++;
-            if(finishWhen_Destroy==3)
+            if(finishWhen_Destroy==5)
              {
                 loadingGame=false;
                 cout<<"                            ===============Winner================="<<endl;
@@ -227,7 +337,6 @@ void MoveEnemy(string random,string random1,string random3,int score)
              }
             }
 }
-
 
 
 
