@@ -7,15 +7,14 @@
 #include<fstream>
 using namespace std;
 string LoadWords();
-void MoveEnemy(string random,string random1,string random3,string random4,string random5,int score);
+void MoveEnemy(string random,string random1,string random3,string random4,string random5,string random6,int score);
 string LoadWords_forAnotherSpaceship();
 string LoadWords_forAnother3rdSpaceship();
   
 
 int main() {
     srand(time(0));
-
-    LoadWords(); // this loads words from words.txt file 
+     LoadWords(); // this loads words from words.txt file 
     string random=LoadWords();//returning VAlue for 1st spaceship
     LoadWords();
     string random1=LoadWords();
@@ -25,8 +24,10 @@ int main() {
     string random4=LoadWords();
     LoadWords();
     string random5=LoadWords();
+    LoadWords();
+    string random6=LoadWords();
     int score=0;  //for show score 
-    MoveEnemy(random,random1,random3,random4,random5,score);//All work in this function moving and destroying as well    
+    MoveEnemy(random,random1,random3,random4,random5,random6,score);//All work in this function moving and destroying as well    
     return 0;
 }
 // =====================Words for 1st spaceShip=================================
@@ -43,22 +44,25 @@ string LoadWords() {
     {
         counts++;
     }
+
     int num=rand()%counts;
     return words[num];
 }
 // ===========================================================================
-void MoveEnemy(string random,string random1,string random3,string random4,string random5,int score)
+void MoveEnemy(string random,string random1,string random3,string random4,string random5,string random6,int score)
 {       string keyInput="";
         string keyInput1="";
         string keyInput2="";
         string keyInput3="";
         string keyInput4="";
+        string keyInput5="";
         int count=0;
         int i=0;
         int z=0;
         int y=0;
         int x=0;
         int w=0;
+        int v=0;
         int moveFrom7=7;
         int moveFrom22=22;
         int moveFrom33=33;
@@ -69,6 +73,7 @@ void MoveEnemy(string random,string random1,string random3,string random4,string
         bool destroying1=true;
         bool destroying2=true;
         bool destroying3=true;
+        bool destroying4=true;
         COORD pos;
 
         
@@ -102,6 +107,12 @@ void MoveEnemy(string random,string random1,string random3,string random4,string
                     keyInput4+=ch;
 
                 }
+                else if(ch==random6[keyInput5.length()])
+                {
+                    keyInput5+=ch;
+
+                }
+            
               
             }
          
@@ -307,38 +318,71 @@ void MoveEnemy(string random,string random1,string random3,string random4,string
                     pos.Y = w + 1;
                     SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
                     cout << ". * ." << endl;
-
                     pos.X = 36;
                     pos.Y = w + 2;
                     SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
                     cout << "* . *" << endl;
-
                     pos.X = 36;
                     pos.Y = w + 3;
                     SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
                     cout << "' * '" << endl;
-
                     Sleep(200);
                     destroying3 = false;
                     finishWhen_Destroy++;
                     score++;
                 }
             }
+            // ====================== Position for sixth spaceship ============================
+        if (!destroying3 && destroying4) {
+            if (!(keyInput5 == random6)) {
+                pos.X = 22;
+                pos.Y = v + 1;
+                SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
+                cout << "\\-||-/\n |";
+                pos.X = 22;
+                pos.Y = v + 2;
+                SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
+                cout << random6;
+                v++;
+                if (pos.Y==16) {
+                    loadingGame=false;
+                }
+            }
+            else {
+                system("cls");
+                pos.X = 22;
+                pos.Y = v + 1;
+                SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
+                cout << ". * ." << endl;
+                pos.X = 22;
+                pos.Y = v + 2;
+                SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
+                cout << "* . *" << endl;
+                pos.X = 22;
+                pos.Y = v + 3;
+                SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
+                cout << "' * '" << endl;
+                Sleep(200);
+                destroying4 = false;
+                finishWhen_Destroy++;
+                score++;
+            }
+        }
 
             //============================================================================== 
             count++;
             Sleep(300);
              i++;
-            if(finishWhen_Destroy==5)
+            if(finishWhen_Destroy==6)
              {
                 loadingGame=false;
                 cout<<"                            ===============Winner================="<<endl;
                 cout<<"                                     Your Score is "<<score;
              }
-            }
+        
 }
 
-
+}
 
 
 
